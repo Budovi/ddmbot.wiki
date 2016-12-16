@@ -1,0 +1,41 @@
+= Quick User Guide
+
+This is a simplistic guide on how to get started with DdmBot. It is meant to be short, so no explanations provided. You can check how things work after you start playing I guess.
+
+[NOTE]
+====
+*In this guide, an exclamation mark (`!`) is used as a command delimiter. If the delimiter is different for your server, you need to substitute it.* See the link:Commands[commands page] for details on how to use commands.
+====
+
+== Listening to the DdmBot
+
+=== Using Discord Voice Channel
+
+. *Locate the voice channel* with the DdmBot. The name can be anything, probably something like "music bot".
+. *Join* the voice channel.
+. *Listen*. If there is no DJ, *wait* a few seconds for automatic playlist, or *join* the queue (see below).
+
+=== Using direct stream
+
+. *Locate DdmBot*. The name can be anything, probably something like "music bot".
+. *Send a private message* to the bot with the following content: `!d`
+. Bot replies with two links. You can either:
+** *Open the* (first) *playlist link* with your *browser*. In an "Open with" dialog select your favourite music player that supports internet AAC streams.
+** *Open the* (second) *direct link* to your favourite *player* directly. You can also use a web browser, if you have nothing better handy. Chrome or Firefox should be able to play the stream with a simplistic interface.
+
++
+All common players should work. My recommendation, for both Android and PC, is VLC media player.
+. *Listen*. If there is no DJ, *wait* a few seconds for automatic playlist, or *join* the queue (see below).
+
+== Playing your music
+
+. *Locate the music* you want to play. Currently supported services are YouTube, SoundCloud and Bandcamp. You can use playlists and sets too.
+. *Locate DdmBot*. The name can be anything, probably something like "music bot".
+. *Send a private message* to the bot with the following content: `!p as <link>` where `<link>` is a URL of a song (list, set) of your choice.
+. *Start listening*, either via the voice channel or direct stream (see above).
+. *Join the DJ queue* by sending a PM to the bot with the following content: `!j`
+. *Wait* for your turn and enjoy the music.
+
+== Next steps
+
+When you're set, probably the best thing to do is to read up on link:Home[features], go through the link:Commands[command list] to get an idea on what you can do. I encourage you to use `!help` to get detailed information on how to use the them. If you really want to dig in, check out link:User%20Manual[the manual].
