@@ -1,0 +1,149 @@
+= DdmBot Commands
+
+On this page you can find a list of the commands recognized by DdmBot, along with their brief description. You can invoke them using a command delimiter, that is sent you in an invitation message, when you join the voice channel for the first time (or use a command for the first time). By default, it is an exclamation mark (`!`), but it can be configured differently on your server. If you are not sure, you can always ask another user or bot operator.
+
+[IMPORTANT]
+====
+* *You must use a command delimiter before every command you want to issue* (default one is `!`)
+* *There must be no space between the delimiter and a command*
+* Delimiters are omitted in listings and examples on this page
+====
+
+A command documentation is built-in into the bot and you can invoke it using `help` command. You can get an exhaustive explanation by specifying commands as a parameter, for example `help playlist append`.
+
+== Command aliases
+
+Most of the commands, especially the most used and those non-destructive, have shorter variants. They are present to allow you to type less, so instead of `bot status` you can use `b s`, or instead of `direct` you can simply type `d`.
+
+== Command list
+
+DdmBot provides a lot of features and thus you need quite a lot of commands to control it. For simplicity, commands are grouped starting from the second version of the DdmBot. This means that commands can consist of multiple parts, separated by a space. The first part (following the delimiter) is referred to as a _command_, and all the following parts are called _subcommands_. Commands can also accept arguments. Arguments can be optional or mandatory.
+
+Below, all the commands are listed, separated by their grouping command. The following notation is used:
+
+++++
+<pre><b>command</b>|alias <b>subcommand</b>|alias <mandatory_argument> [optional_argument] [list_of_zero_or_more_arguments ...]
+    <i>Short command description</i>
+<b>command</b> <b>subcommand</b> <mandatory_argument> [list_of_zero_or_more_arguments ...]
+    <i>Short command description</i>
+<u><b>op_command</b>|alias <b>op_subcommand</b> [optional_argument]</u>
+    <i>Command that can be issued by a bot operator only</i>
+...</pre>
+++++
+
+For argument names, an intuitive, similar syntax is sometimes provided, for example `alt1|alt2` to denote alternatives or `0-100` to cover ranges.
+
+=== *Bot* group
+++++
+<pre><u><b>bot</b>|b <b>djmode</b></u>
+    <i>Puts the bot into the DJ mode</i>
+<b>bot</b>|b <b>status</b>|s
+    <i>Reprints the status, e.g. played song</i>
+<u><b>bot</b>|b <b>stop</b></u>
+    <i>Stops the playback</i>
+<u><b>bot</b>|b <b>restart</b></u>
+    <i>Restarts the bot</i>
+<u><b>bot</b>|b <b>shutdown</b></u>
+    <i>Shuts down the bot</i>
+<u><b>bot</b>|b <b>stream</b> <url> [title]</u>
+    <i>Plays a specified stream</i>
+<u><b>bot</b>|b <b>title</b>|t <title></u>
+    <i>Changes the title of the played stream</i>
+<u><b>bot</b>|b <b>volume</b> [0-200]</u>
+    <i>Queries or sets the voice channel volume</i></pre>
+++++
+
+=== *Playlist* group
+
+[NOTE]
+====
+Please note that some of the playlist commands can take a name of the playlist as an optional parameter. In this case the name needs to be put *before* the subcommand. If no name is given, the command is executed with your *active playlist*.
+====
+
+[WARNING]
+====
+Subcommands `clear` and `delete` are non-reversible.
+====
+
+++++
+<pre><b>playlist</b>|p <b>active</b>|a
+    <i>Displays your active playlist</i>
+<b>playlist</b>|p [playlist_name] <b>append</b>|as <song_id|link> [song_id|link ...]
+    <i>Appends the specified songs to your playlist</i>
+<b>playlist</b>|p <b>create</b> <playlist_name>
+    <i>Creates a new playlist with the given name</i>
+<b>playlist</b>|p [playlist_name] <b>clear</b>
+    <i>Removes all the songs from your playlist</i>
+<b>playlist</b>|p <b>delete</b> <playlist_name>
+    <i>Deletes the specified playlist</i>
+<b>playlist</b>|p <b>list</b>|l
+    <i>Lists your playlists</i>
+<b>playlist</b>|p [playlist_name] <b>peek</b>|p
+    <i>Lists the songs in your playlist</i>
+<b>playlist</b>|p [playlist_name] <b>pop</b> [count]
+    <i>Removes the given count of songs from the front of your playlist (1 by default)</i>
+<b>playlist</b>|p [playlist_name] <b>popid</b> <song_id>
+    <i>Removes the specified song from your playlist</i>
+<b>playlist</b>|p [playlist_name] <b>prepend</b>|ps <song_id|link> [song_id|link ...]
+    <i>Prepends the specified songs to your playlist</i>
+<b>playlist</b>|p [playlist_name] <b>repeat</b> <on|off>
+    <i>Set if that songs from your playlist should be repeated (put back after playing)</i>
+<b>playlist</b>|p <b>select</b>|s <playlist_name>
+    <i>Makes the specified playlist active</i>
+<b>playlist</b>|p [playlist_name] <b>shuffle</b>
+    <i>Randomly reorders songs in your playlist</i></pre>
+++++
+
+=== *Song* group
+++++
+<pre><u><b>song</b>|s <b>blacklist</b> <id></u>
+    <i>Blacklists the song</i>
+<u><b>song</b>|s <b>deduplicate</b> <id_source> <id_target></u>
+    <i>Marks the song specified by source_id as a duplicate of the song specified by target_id</i>
+<u><b>song</b>|s <b>failed</b> <b>clear</b> [id]</u>
+    <i>Clears the failed song list (if a song is specified, removes that individual song)</i>
+<b>song</b>|s <b>failed</b> <b>list</b>|l
+    <i>Lists the songs that have failed to download</i>
+<b>song</b>|s <b>info</b>|i <id>
+    <i>Shows information about the song</i>
+<u><b>song</b>|s <b>permit</b> <id></u>
+    <i>Removes the song from the blacklist</i>
+<u><b>song</b>|s <b>rename</b> <id> <new_title></u>
+    <i>Renames the song</i>
+<b>song</b>|s <b>search</b>|s <keyword> [keyword ...]
+    <i>Searches the bot's database using the given keywords</i>
+<u><b>song</b>|s <b>split</b> <id></u>
+    <i>Marks the given song as the original (reverts deduplicate)</i></pre>
+++++
+
+=== *User* group
+++++
+<pre><u><b>user</b>|u <b>grace</b> <user></u>
+    <i>Allows the user to use the bot (unban)</i>
+<u><b>user</b>|u <b>ignore</b> <user></u>
+    <i>Bans the user from using the bot</i>
+<b>user</b>|u <b>info</b>|i <user>
+    <i>Returns information about the user</i>
+<u><b>user</b>|u <b>move</b>|m <user> <position></u>
+    <i>Moves the user in the DJ queue</i>
+<u><b>user</b>|u <b>kick</b>|k <user></u>
+    <i>Kicks the user from the DJ queue</i></pre>
+++++
+
+=== Standalone commands
+++++
+<pre><b>direct</b>|d
+    <i>Requests a direct stream link</i>
+<b>help</b>|h
+    <i>Displays a help about the bot usage</i>
+<b>unskip</b>
+    <i>Revokes your skip vote</i>
+<b>join</b>|j
+    <i>Adds you to the DJ queue</i>
+<b>leave</b>|l
+    <i>Removes you from the DJ queue</i>
+<b>skip</b>
+    <i>Votes for song skip</i>
+<u><b>skip</b> <b>force</b>|f</u>
+    <i>Forces the song skip</i></pre>
+++++
