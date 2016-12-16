@@ -1,0 +1,51 @@
+= Frequently Asked Questions
+
+Honestly, nobody asked me those. But I've tried to pick questions that may be obvious to ask.
+
+=== Q: How do I get ffmpeg with libfdk_aac support? Why do I need it?
+
+Unfortunately, there is no easy way of obtaining supported version of ffmpeg. Because the fdk_aac library is released under a non-free license, ffmpeg supporting this library needs to be compiled from sources. You can follow the instructions link:https://trac.ffmpeg.org/wiki/CompilationGuide[here].
+
+Some distributions provide source packages for you, ready to be compiled. For example you can find one for Arch Linux (and other Arch flavours) in the link:https://aur.archlinux.org/packages/ffmpeg-libfdk_aac/[Arch User Repository].
+
+Technically, it is possible to use a different aac encoder. I have tried the built-in one without a luck, it did not handle streaming well and had issues with buffering. You can experiment with it by changing the `aac_encoder` entry in the settings file. Also, the output quality with this encoder is lower than with fdk_aac.
+
+If you cannot get aac stream to work, it is theoretically possible to use mp3 instead. Apart of specifying mp3 encoder, you'll need to change the output format in ffmpeg command and the `Content-type` HTTP header in source code. One drawback of using mp3 is that it is not satisfactory at lower bitrates.
+
+=== Q: Can DdmBot run on multiple servers?
+
+No, and probably won't be able to. There are several reasons for this:
+
+* It goes against it's use of private messages
+* Direct streaming feature would be much more complicated
+* It would use the streaming services heavily, eventually resulting in access restrictions
+
+I don't plan implementing this feature and with high probability won't accept a pull request that does so. But feel free to take it as a challenge and surprise me how it should be done! :)
+
+=== Q: Is there a way to turn off the direct stream feature?
+
+Not right now. You can make it inaccessible by specifying an unreachable hostname (or leaving `localhost`) there. It is probably not that hard to remove the functionality from the code, but it's not planned. I may change my mind if a lot of people request this. Optionally, you can implement a switch disabling the direct stream yourself and submit a pull request!
+
+Direct streaming is a core feature of DdmBot. It is essential for the users that are not close enough to the voice servers. From my experience, such users experience stuttering, tempo changes and some other quirks that makes the bot literally unusable. This may change in the future, but as Discord is focused on low-latency voice transmission, I find it unlikely.
+
+=== Q: I'm unable to get it working! Can you help me?
+
+If you met all the requirements and you believe it's a bug, you should report it on the link:https://github.com/Budovi/ddmbot/issues[Issue Tracker]. Otherwise you should find some help among the community or ask your more experienced friends. Ultimately, you can reach me by the [email](mailto:jakub.budisky@gmail.com). I'll try to do my best, but I cannot promise it will be able to respond, or that I'll be able to provide you a support for free.
+
+=== Q: Why is the `<service>` service not supported?
+
+Although the DdmBot uses `youtube-dl`, it makes use of a database. For that purpose, it creates unique URIs for the songs. This prevents multiple URLs pointing the same direction from creating duplicate entries in the database. For this reason, support for each service needs to be individually implemented.
+
+Other problem is that `youtube-dl` does not provide a media duration for all the supported sites. This is a problem because such songs cannot be tested for their length. If that's not the case, adding support should be fairly easy and you can request it on the link:https://github.com/Budovi/ddmbot/issues[Issue Tracker]. You can also implement it yourself and submit a pull request :) .
+
+=== Q: Can you implement the `<feature>` feature?
+
+If you think you have an awesome feature in mind and it should be implemented, make sure to leave it on the link:https://github.com/Budovi/ddmbot/issues[Issue Tracker]. Please note that I won't implement nor accept pull requests for features that are not related to bot's functionality. Feel free to fork my bot's code and work on that instead.
+
+=== Q: Can you customize DdmBot for my Discord server?
+
+Please contact me with via link:mailto:jakub.budisky@gmail.com[email]. Please note that I develop this in my free time and I won't provide this kind of service for free.
+
+=== Q: This bot is awesome! Can I send you a donation?
+
+If you think emailing me your thanks is not enough, I won't resist :) . Drop me an link:mailto:jakub.budisky@gmail.com[email] and I'll think about a way you can buy me a tea.
