@@ -55,6 +55,8 @@ See the link:https://github.com/Budovi/ddmbot/blob/master/LICENSE.md[LICENSE] fi
 
 If my bot is not good enough (or it's too good) I suggest you to look at the following projects:
 
-* TBD
+* RhinoBot https://github.com/Just-Some-Bots/MusicBot
+* DiscordDJ https://github.com/Guichaguri/DiscordDJ
+* ...TBD
 
 If you think some project is missing from this list, let me know.
