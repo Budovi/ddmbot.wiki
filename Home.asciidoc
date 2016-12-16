@@ -49,6 +49,8 @@ This project has no official coding guideline (and probably won't have). I sugge
 
 *By SUBMITTING a pull request you IMPLICITLY AGREE that, if accepted, your source code WILL BE RELEASED UNDER THE MIT LICENSE.*
 
+See the link:https://github.com/Budovi/ddmbot/blob/master/LICENSE.md[LICENSE] file for details.
+
 == Similar projects
 
 If my bot is not good enough (or it's too good) I suggest you to look at the following projects:
