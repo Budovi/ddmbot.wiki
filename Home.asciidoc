@@ -1,0 +1,51 @@
+= Direct Discord Music Bot
+
+== The aim of the project
+
+The ultimate goal is to share music among your discord community of course. The bot will let you to listen to music other members have queued. It will also allow you to create your own playlists and join the party!
+
+=== Why another discord music bot
+
+There are a lot of music bots for discord out there. You may be wondering why I've created another.
+
+The reason is, maybe quite obvious, that none of the existing ones did provide the functionality I wanted. And I mean not even nearly. Thus I've decided the best option is to implement a new one. If you know about one, please let me know. I'll be glad to look for an inspiration.
+
+Also, it was fun and a challenge for me to put this thing together. A lot of time was put into this project already.
+
+Even though this project was mainly driven by myself so far, I'm open to suggestions. I want this bot to be available and useful to as many people as possible (so it was not a waste of time), thus your feedback is greatly appreciated.
+
+Before you start suggesting, please keep in mind that I like the fact this bot does one job and does it quite well. I won't implement features unrelated to the original purpose, there are lot of bots that do everything but nothing at the same time.
+
+=== So what can you expect (a.k.a. features)
+
+If you know a website called plug.dj, you probably know the general idea already. But for the sake of completeness, there are the main features of the DdmBot:
+
+* *Playing music* from several sources, queued by *"DJs" taking turns* in a round-robbin manner
+* Per-user *persistent playlists* that you can continue playing from after you come back
+* Ability to *vote to skip* the songs you don't like
+* *Automatically generated playlist* that is played from when there is no DJ around
+* *Overplay protection*, song length limits
+* *Streaming support*, to be able to share your events too 
+* *Direct* audio *connection* (just like an internet radio) that will greatly improve your experience if you don't live near the voice server
+* AFK timers for DJs and direct listeners
+* Advanced *song management*, like deduplication, blacklisting and more
+* ... 
+
+== On this Wiki
+
+There is too much to cover on a single page, thus I was forced to make more.
+
+* link:Installation[System requirements, installation]
+* link:Commands[List of the commands]
+* link:Quick%20Start[A quick guide for impatient users]
+* link:User%20Manual[User manual]
+* link:FAQ[Frequently Asked Questions]
+* link:Contributors[Contribution guidelines]
+
+== Similar projects
+
+If my bot is not good enough (or it's too good) I suggest you to look at the following projects:
+
+* TBD
+
+If you think some project is missing from this list, let me know.
