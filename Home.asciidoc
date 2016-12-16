@@ -40,7 +40,14 @@ There is too much to cover on a single page, thus I was forced to make more.
 * link:Quick%20Start[A quick guide for impatient users]
 * link:User%20Manual[User manual]
 * link:FAQ[Frequently Asked Questions]
-* link:Contributors[Contribution guidelines]
+
+== Contribution guidelines
+
+Contributions are, of course, welcome. Please get familiar with the project, it's goals and features before contributing.
+
+This project has no official coding guideline (and probably won't have). I suggest using link:http://www.jetbrains.com/pycharm/[*PyCharm IDE*] (Community Edition is good enough). Apart of being a good IDE, it will keep your coding style compatible with the rest of the project. Just follow the _weak warnings_ about the syntax.
+
+*By SUBMITTING a pull request you IMPLICITLY AGREE that, if accepted, your source code WILL BE RELEASED UNDER THE MIT LICENSE.*
 
 == Similar projects
 
