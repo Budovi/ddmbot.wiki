@@ -1,0 +1,87 @@
+= Installation Guide
+
+Unfortunately, there is no easy way of getting DdmBot to your server except hosting it. Music bots are resource-intensive and it's not possible to host many of them on a single machine due to the limits of services they use. This means that unlike the other bots, I cannot provide you a simple link to invite and use it. 
+
+Setting up an instance of DdmBot will require owning a GNU/Linux machine (can be virtual, e.g. VPS). A single bot instance won't put a heavy load on the machine, thus you can host many of your other projects on it. Some skills with GNU/Linux are useful.
+
+== DdmBot requirements
+
+* *GNU/Linux OS*, used distribution is up to you, but code is *not portable* and Windows is not supported
+* *python 3.5.1* or newer
+* link:https://github.com/Rapptz/discord.py[*discord.py*], Discord API written in Python
+* *aiohttp* (version used by _discord.py_ will be just fine so you don't need to install this separately)
+* link:https://ffmpeg.org/[*ffmpeg*]footnote:[_libfdk_aac_ support is required. Please read the link:FAQ[FAQ].] for decoding and encoding audio streams
+* link:https://github.com/coleifer/peewee[*peewee*], ORM library used for the database support
+* link:https://rg3.github.io/youtube-dl/[*youtube-dl*] for downloading media and metadata
+* *git* to download the sources (optional)
+
+== Installing dependencies
+
+For installing the python libraries (_discord.py_, _peewee_ and _youtube-dl_) I recommend using *PIP*. Please follow the instructions you can find on their respective websites. When using PIP, I suggest using a `--user` installation option. It won't mess with your package system this way.
+
+== Installing DdmBot
+
+. *Install all the requirements mentioned above*
+. *Clone the source repository* using the following command:
++
+[source]
+----
+$ git clone https://github.com/Budovi/ddmbot.git
+----
++
+or follow a repository download link link:https://github.com/Budovi/ddmbot/archive/master.zip[here]. Unzip the content to a desired folder.
+
+. *Create a Discord bot account* if you haven't made one already
++
+You can do that after logging in to Discord link:https://discordapp.com/developers/applications/me[here]. Click on the _New Application_ button and fill up required fields. When you are done, don't forget to turn the application into a bot!
+
+. *Authorize your bot account access to your server*
++
+You need to have _Manage Server_ permissions (basically be an admin) to do this. Substitute the `<client_id>` in the following URL with your application's _Client ID_ (found on the page from previous step) and follow the link: `+https://discordapp.com/oauth2/authorize?client_id=<client_id>&scope=bot+`
+
+. *Configure your server* (channels and permissions)
++
+Create a role for the bot application and bot operators. Permissions for the bot roles are listed below. Role used for bot operators is mainly used for identifying users _and should not grant the users special permissions, except reading a logging channel._
+
++
+Apart of roles, you'll need at least two text channels and a single voice channel. Go ahead and create them if necessary.
+
++
+One of the text channels should be dedicated for hanging out with the bot. Bot will print status messages in this channel. It is referred as the `text_channel` in the configuration file. The second text channel will be used for logging (`log_channel`). Logging channel should not be accessible for ordinary users, but should be readable by bot operators.
+
++
+Bot needs _Write Messages_ privilege in both configured text channels. Generally speaking, bot will accept commands from all channels it can read. You need to grant the bot _Manage Messages_ privilege in every such channel, because the bot will attempt to delete all the invoked commands.
+
++
+Bot will play music in a `voice_channel` and needs a permission to speak there. Optionally, it'll move users to `direct_channel` when switching over to the direct stream. In that case, it needs _Move Members_ permission for the `voice_channel`. Voice channel configuration is static and you'll need to edit the configuration and restart the bot to change a voice channel.
+
+. *Edit your `config.ini` file*
++
+You can find the configuration file template in the source directory (`ddmbot` folder if you used git and haven't specified an alternative one).
+
++
+The most important settings are discord related; they can be found in the `[discord]` section. All the settings except `direct_channel` are mandatory. Bot token is listed on the discord application page from step 3.
+
++
+You can get all the channel IDs by turning on the developer mode, right-clicking the channels and clicking _Copy ID_. The _bot operator_ role ID is tricky. You can get that by mentioning the group in some text channel, but putting a back-slash just before the _at_ sign, like this: `+\@Bot_operators+`.
+
++
+Adjust all the other default settings as necessary. You will need to change the `hostname` in the `[stream_server]` section to make your direct streaming server accessible.
+
+== Running your bot
+
+In the source directory, execute the following command:
+[source]
+----
+$ python3 ddmbot.py
+----
+
+=== Command line arguments
+
+If you want to run multiple bot instances or test some configurations, you can specify your configuration and logging file using command line arguments. For example
+[source]
+----
+$ python3 ddmbot.py -c server1_config.ini -l server1.log
+----
+
+That's it! You'll probably want to run your bot inside a `screen` or `tmux` session, maybe even in a loop. Will leave that up to you.
