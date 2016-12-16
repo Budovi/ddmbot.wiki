@@ -37,7 +37,7 @@ There is too much to cover on a single page, thus I was forced to make more.
 
 * link:Installation[System requirements, installation]
 * link:Commands[List of the commands]
-* link:Quick%20Start[A quick guide for impatient users]
+* link:Quick%20Guide[A quick guide for impatient users]
 * link:User%20Manual[User manual]
 * link:FAQ[Frequently Asked Questions]
 
