@@ -87,7 +87,7 @@ Subcommands `clear` and `delete` are non-reversible.
 <b>playlist</b>|p [playlist_name] <b>prepend</b>|ps <song_id|link> [song_id|link ...]
     <i>Prepends the specified songs to your playlist</i>
 <b>playlist</b>|p [playlist_name] <b>repeat</b> <on|off>
-    <i>Set if that songs from your playlist should be repeated (put back after playing)</i>
+    <i>Sets if songs from your playlist should be repeated (put back after playing)</i>
 <b>playlist</b>|p <b>select</b>|s <playlist_name>
     <i>Makes the specified playlist active</i>
 <b>playlist</b>|p [playlist_name] <b>shuffle</b>
