@@ -30,7 +30,7 @@ Direct streaming is a core feature of DdmBot. It is essential for the users that
 
 === Q: I'm unable to get it working! Can you help me?
 
-If you met all the requirements and you believe it's a bug, you should report it on the link:https://github.com/Budovi/ddmbot/issues[Issue Tracker]. Otherwise you should find some help among the community or ask your more experienced friends. Ultimately, you can reach me by the [email](mailto:jakub.budisky@gmail.com). I'll try to do my best, but I cannot promise it will be able to respond, or that I'll be able to provide you a support for free.
+If you met all the requirements and you believe it's a bug, you should report it on the link:https://github.com/Budovi/ddmbot/issues[Issue Tracker]. Otherwise you should find some help among the community or ask your more experienced friends. Ultimately, you can reach me by the link:mailto:jakub.budisky@gmail.com[email]. I'll try to do my best, but I cannot promise it will be able to respond, or that I'll be able to provide you a support for free.
 
 === Q: Why is the `<service>` service not supported?
 
